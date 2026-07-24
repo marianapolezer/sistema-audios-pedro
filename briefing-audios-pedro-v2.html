@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing da Semana — Respostas em Áudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #011337;
+    --navy-card: #0A1F49;
+    --navy-card-done: #0B2A2A;
+    --line: rgba(252,255,240,0.12);
+    --cream: #FCFFF0;
+    --muted: #9AA6C4;
+    --violet: #5E69C5;
+    --violet-dim: rgba(94,105,197,0.18);
+    --orange: #FF562F;
+    --orange-dim: rgba(255,86,47,0.16);
+    --green: #CEFFA3;
+    --green-dim: rgba(206,255,163,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--navy);color:var(--cream);
+    font-family:'DM Sans',-apple-system,sans-serif;}
+  .wrap{max-width:660px;margin:0 auto;padding:30px 18px 90px;}
+
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;}
+  .brand .mark{width:30px;height:30px;border:1.5px solid var(--cream);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;
+    font-weight:700;font-size:14px;}
+  .brand .name{font:700 11px/1.3 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+  header{margin-bottom:26px;}
+  .eyebrow{font:700 11px/1 'DM Sans';letter-spacing:.14em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:10px;}
+  h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;
+    letter-spacing:-0.01em;line-height:1.15;margin:0 0 8px;}
+  .sub{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:48ch;}
+
+  .progress-bar{margin-top:22px;height:6px;border-radius:3px;background:var(--navy-card);
+    border:1px solid var(--line);overflow:hidden;}
+  .progress-fill{height:100%;background:var(--green);width:0%;transition:width .4s ease;}
+  .progress-label{margin-top:8px;font:700 12px/1 'DM Sans';color:var(--muted);letter-spacing:.02em;}
+
+  .section-label{margin:32px 0 12px;display:flex;align-items:center;gap:10px;
+    font:700 11px/1 'DM Sans';text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .item{position:relative;background:var(--navy-card);border:1px solid var(--line);
+    border-radius:12px;padding:16px 16px 14px;margin-bottom:10px;transition:background .3s,border-color .3s;}
+  .item.done{background:var(--navy-card-done);border-color:rgba(206,255,163,0.35);}
+
+  .item-top{display:flex;align-items:flex-start;gap:12px;cursor:pointer;}
+  .tag{flex:none;font:700 11px/1 'DM Sans';letter-spacing:.03em;color:var(--orange);
+    background:var(--orange-dim);border:1px solid rgba(255,86,47,0.35);border-radius:6px;
+    padding:5px 7px;}
+  .item.done .tag{color:var(--green);background:var(--green-dim);border-color:rgba(206,255,163,0.4);}
+
+  .item-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+    line-height:1.3;margin:1px 0 0;}
+  .item-hint{font-size:12.5px;color:var(--muted);margin-top:5px;}
+
+  .status{margin-left:auto;flex:none;font:700 10px/1 'DM Sans';text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:6px;
+    padding:5px 8px;white-space:nowrap;}
+  .status.done{color:var(--green);border-color:rgba(206,255,163,0.4);}
+  .status.recording{color:var(--orange);border-color:rgba(255,86,47,0.5);}
+
+  .detail{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .detail.open{max-height:900px;}
+  .detail-inner{padding-top:14px;border-top:1px solid var(--line);margin-top:14px;}
+  .field-label{font:700 10px/1 'DM Sans';text-transform:uppercase;letter-spacing:.08em;
+    color:var(--violet);margin-bottom:5px;}
+  .field-label:not(:first-child){margin-top:14px;}
+  .field-text{font-size:13.5px;line-height:1.6;color:var(--cream);white-space:pre-line;}
+  .field-text.muted{color:var(--muted);}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .links a{font:600 12px/1 'DM Sans';color:var(--violet);background:var(--violet-dim);
+    border:1px solid rgba(94,105,197,0.4);border-radius:6px;padding:6px 10px;text-decoration:none;}
+  .links a:hover{background:rgba(94,105,197,0.32);}
+
+  .controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  button{font:700 13px/1 'DM Sans';cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:transparent;color:var(--cream);padding:9px 14px;display:inline-flex;
+    align-items:center;gap:7px;transition:all .15s;}
+  button:hover{border-color:var(--violet);}
+  button:active{transform:scale(0.97);}
+  .btn-rec{border-color:rgba(255,86,47,0.4);}
+  .btn-rec.active{background:var(--orange);border-color:var(--orange);color:var(--navy);}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none;}
+  .dot.pulse{animation:pulse 1.1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+  .timer{font:700 12px/1 'DM Sans';color:var(--muted);min-width:34px;}
+
+  .player{margin-top:12px;display:flex;align-items:center;gap:10px;}
+  audio{height:32px;flex:1;}
+  .redo{font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer;
+    background:none;border:none;padding:0;font-family:'DM Sans';}
+  .redo:hover{color:var(--orange);}
+
+  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;}
+  footer b{color:var(--cream);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="mark">GD</div>
+    <div class="name">Grupo Permaneo</div>
+  </div>
+
+  <header>
+    <div class="eyebrow">Briefing · 10 a 16 de agosto</div>
+    <h1>Seus áudios da semana</h1>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 de 15 enviados</div>
+  </header>
+
+  <div id="sections"></div>
+
+  <footer>Gravação vai direto pro campo <b>ÁUDIO/TRANSCRIÇÃO</b> do item correspondente no documento.<br>Protótipo — transcrição automática entra na próxima etapa.</footer>
+</div>
+
+<script>
+const DATA = [
+  {label:"Estáticos (insights & frases)", items:[
+    {id:1, title:"Empreender pode trazer liberdade para a sua família",
+     tema:"Mostrar que empreender (agência própria ou prestação de serviço independente) não é só sobre faturar mais, mas sobre ter controle do tempo pra estar presente nos momentos importantes com quem você ama. Visão do Pedro, desenvolvida num card estático.",
+     ideias:["Headline 1: A verdadeira riqueza em trabalhar no digital é poder escolher o tempo que você passa com a sua família…",
+       "Headline 2: Poder escolher o que você faz das 8h às 18h é uma das maiores demonstrações de poder…",
+       "Headline 3: Poder escolher o que você faz das 8h às 18h é uma das maiores demonstrações de amor que você pode dar para a sua família…",
+       "Headline 4: Escolher ficar mais tempo com a sua família numa quarta-feira à tarde sem precisar pedir permissão pra ninguém é uma das maiores vitórias que o digital pode proporcionar"],
+     referencias:["https://www.instagram.com/p/DayRaysAZnb/"]},
+    {id:2, title:"Vender suas horas não é mais um bom caminho",
+     tema:"Vender suas horas por um salário mínimo não é um bom caminho. Hoje, cerca de 31,3 milhões de brasileiros recebem um salário mínimo e sobrevivem. Sempre chega um momento em que você percebe que ser pago só por isso não é uma ideia tão boa assim.",
+     ideias:["Existe um momento em que você percebe que continuar sendo pago apenas pelo seu tempo não é uma ideia tão boa assim. Quanto mais rápido perceber, melhor.",
+       "Salário mínimo em 2026: R$ 1.621",
+       "Despesas mínimas de uma pessoa: aluguel R$900–1.200 · mercado R$600+ · internet R$120 · luz R$180 · água R$90 · gás R$150 · total R$3.240"],
+     referencias:["https://www.instagram.com/reels/DYdK-CNOMsr/","https://www.instagram.com/p/DaOhnGylC_E/"]},
+    {id:3, title:"Se você é jovem... gere valor",
+     tema:"Geração de valor e enriquecimento financeiro.",
+     ideias:["V1: Se você é jovem e quer ter uma vida foda, entenda: quanto mais você enriquece os outros, mais você enriquece. Venda coisas que colocam mais dinheiro no bolso das pessoas. Seu sucesso financeiro é reflexo direto do valor que você gera na vida de outras pessoas.",
+       "V2 Headline: Se você quer ganhar muito dinheiro antes dos 30, entenda isso primeiro:"],
+     referencias:["https://www.instagram.com/p/DatVisChbM7/"],
+     base:["https://www.instagram.com/p/DWMJTcJDnKk/"]},
+    {id:4, title:"Tem gente que não aguenta uma semana",
+     tema:"Consistência, construção de hábitos, rotina.",
+     ideias:["Tem gente que quer mudar de vida mas não aguenta uma semana fazendo o que precisa. Contar que ficou uma semana doente sem treinar/seguir a rotina e lembrou como AMA a rotina — mas que anos atrás não era assim, achava que queria ser nômade etc."],
+     referencias:["https://pin.it/7dvYPNzOD"]},
+    {id:5, title:"A rotina que você evita é o estilo de vida que deseja",
+     tema:"Consistência, construção de hábitos, rotina. Disciplina é o preço da liberdade.",
+     ideias:["A rotina que você evita é exatamente o estilo de vida que deseja. Disciplina é o preço da liberdade. Contar sobre algum caso recente de procrastinação, ou algo que o \"Pedro do próximo nível\" não faria."],
+     referencias:["https://pin.it/44Zixz8HJ"]},
+  ]},
+  {label:"⭐ B-Rolls", items:[
+    {id:6, title:"Viu aquele emprego?",
+     tema:"Família que não acredita no mercado digital.",
+     ideias:["\"E a faculdade\", \"viu aquele emprego?\", \"vai abrir edital pra prefeitura\" — eu na 15ª vez no mês explicando pra família por que faço mais dinheiro trancado 20h no quarto do que 8h fora de casa trabalhando pra alguém. (Se tiver história própria sobre a família achar que você é louco, usar.)"],
+     referencias:["https://www.instagram.com/reels/Da1DNkktgD3/"]},
+  ]},
+  {label:"⭐ Faça isso, não aquilo", items:[
+    {id:7, title:"Antes de uma reunião com cliente",
+     tema:"O que NÃO fazer antes de entrar em reunião com o cliente vs o que fazer.",
+     ideias:["V1: Se você entra em reunião com o cliente sem postura…","V2: Se sua iluminação na reunião com o cliente parece de nokia tijolão…"],
+     referencias:["https://www.instagram.com/p/DXKC3dsDcQz/","https://www.instagram.com/p/Da2vqSHFfIH/"]},
+  ]},
+  {label:"⭐ Lo-fi com roteiro", items:[
+    {id:8, title:"Todo homem é só um menino até ter um problema",
+     tema:"Arruma uma sarna maior pra se coçar.",
+     ideias:["V1: Todo homem é só um menino se não tem um problema grande pra resolver. Não namora, não tem gol quadrado, não pensa em casar, não compra apartamento… bora arrumar uma sarna pra se coçar, em vez de gastar com McDonald's.",
+       "V2: Se você não tem boleto grande pra pagar, cliente te mandando mensagem, esposa pra mandar em você… você é só um menino 👍",
+       "Dicas pra quem já começou a ganhar uma graninha no digital/tráfego pago mas não evolui o \"espírito\": se acaba em vícios ou preguiça."],
+     referencias:["https://www.instagram.com/reel/DaycMeHJTXK/"]},
+    {id:9, title:"Aprenda a se comunicar e vender",
+     tema:"Vendas e comunicação como algumas das maiores ferramentas pra conquistar seus sonhos.",
+     ideias:["V1: Enquanto você não aprender a se comunicar e vender, sua vida vai continuar…",
+       "V2: Enquanto você não aprender a se comunicar e vender, você vai viver vendo outras pessoas conquistarem os sonhos que você deveria estar conquistando.",
+       "Segredos de comunicação e vendas aprendidos nos últimos anos."],
+     referencias:["https://www.instagram.com/reel/Da1DX7EBtxa/"]},
+  ]},
+  {label:"⭐ Drop the mic", items:[
+    {id:10, title:"\"Pra você é fácil\" — sim, eu torno fácil",
+     tema:"Quando acham que é fácil por causa da idade, mas o motivo real é que você torna fácil — independente da idade.",
+     ideias:["\"Ah mas pra você é fácil porque você tem 30 anos ainda\" — Sim. E vai continuar sendo fácil com 40, 50, 70, 80… que seja! Porque EU torno as coisas mais fáceis. Minha meta é ouvir isso em todas as fases da vida."],
+     referencias:["https://www.instagram.com/reel/DaVFIG8Czuv/"],
+     base:["Fala do Pedro em palestras e masterminds"]},
+  ]},
+  {label:"⭐ Carrossel de ranking", items:[
+    {id:11, title:"Perfil do cliente pra vender mais",
+     tema:"Como arrumar a casa do cliente pra aumentar a conversão.",
+     ideias:["V1: 7 coisas no perfil do seu cliente que você precisa arrumar pra vender mais.",
+       "V2: Se eu quisesse fazer meu cliente vender mais após subir as campanhas, tomaria cuidado com esses 7 pontos no perfil do Instagram dele."],
+     referencias:["https://www.instagram.com/p/Dadgs60liOi/"],
+     base:["Como usar as novas regras pra vender todos os dias no Meta Ads (S3)","CST Criador de Conteúdos — GPT"]},
+  ]},
+  {label:"⭐ Reel de ranking", items:[
+    {id:12, title:"Rankeando as melhores IAs pro tráfego pago",
+     tema:"Quais são as melhores IAs baseado no dia a dia do gestor?",
+     ideias:["Trazer as IAs que você usa e que sabe que seus alunos também usam no dia a dia."],
+     referencias:["https://www.instagram.com/reel/DatiZ_1JbT_/"]},
+  ]},
+  {label:"⭐ Como eu faria anúncios", items:[
+    {id:13, title:"Como eu anunciaria... uma roupinha de bebê",
+     tema:"Como eu faria a estratégia de anúncios online pra esse negócio.",
+     ideias:["Como eu anunciaria roupinhas de bebê / loja de roupas infantis."],
+     referencias:["https://www.instagram.com/reels/DUN_S7_kcii/"],
+     base:["CST Live Comunitária 55 (parte 1)","CST Live Comunitária 55","Planilha de referência"]},
+    {id:14, title:"Como eu anunciaria para fotógrafos",
+     tema:"Como eu faria a estratégia de anúncios online pra esse negócio.",
+     ideias:["Como eu anunciaria pra fotógrafos."],
+     referencias:["https://www.instagram.com/reels/DUN_S7_kcii/"],
+     base:["Live Comunitária 122 (parte 1)","Live Comunitária 122","Whimsical — Clique que converte (fotógrafos)","Live Comunitária 122 — Tráfego pago pra fotógrafos"]},
+  ]},
+  {label:"⭐ Analisando marcas", items:[
+    {id:15, title:"Analisando a Coca-Cola",
+     tema:"Por que essa empresa vende tanto?",
+     ideias:["Por que as latinhas da Coca vão passar por rebranding? (post de timing)",
+       "\"Eu não bebo refrigerante há muitos anos\"",
+       "A importância da Coca-Cola",
+       "O momento \"wellness\" do mundo e a importância de entender hábitos de consumo pra se adaptar ao mercado."],
+     referencias:["https://www.instagram.com/reel/DAt2_XNqloQ/","https://www.instagram.com/reels/DbHLCTnxIRy/"],
+     base:["Matéria — rebranding global da Coca-Cola (Meio & Mensagem)"]},
+  ]},
+];
+
+const state = {};
+const openDetail = {};
+let currentRecorder = null, timerInt = null;
+
+function totalItems(){ return DATA.reduce((n,s)=>n+s.items.length,0); }
+
+function updateProgress(){
+  const done = Object.values(state).filter(s=>s && s.status==='done').length;
+  const total = totalItems();
+  document.getElementById('progressFill').style.width = (done/total*100)+'%';
+  document.getElementById('progressLabel').textContent = done+' de '+total+' enviados';
+}
+
+function render(){
+  const root = document.getElementById('sections');
+  root.innerHTML = '';
+  DATA.forEach(section=>{
+    const lab = document.createElement('div');
+    lab.className='section-label';
+    lab.textContent = section.label;
+    root.appendChild(lab);
+    section.items.forEach(item=>root.appendChild(renderItem(item)));
+  });
+  updateProgress();
+}
+
+function renderItem(item){
+  const s = state[item.id] || {status:'pending'};
+  const isOpen = !!openDetail[item.id];
+  const el = document.createElement('div');
+  el.className = 'item'+(s.status==='done'?' done':'');
+  el.id = 'item-'+item.id;
+
+  const statusText = s.status==='done' ? 'Enviado' : s.status==='recording' ? 'Gravando' : 'Aguardando';
+  const statusClass = s.status==='done' ? 'done' : s.status==='recording' ? 'recording' : '';
+
+  const linksHtml = (arr, label)=> (arr && arr.length) ? `
+      <div class="field-label">${label}</div>
+      <div class="links">${arr.map(u => u.startsWith('http') ? `<a href="${u}" target="_blank" rel="noopener">${label.includes('Refer')?'Ver referência':'Ver material'} ↗</a>` : `<span class="field-text muted">${u}</span>`).join('')}</div>` : '';
+
+  el.innerHTML = `
+    <div class="item-top" data-action="toggle">
+      <div class="tag">N.${String(item.id).padStart(2,'0')}</div>
+      <div style="flex:1">
+        <div class="item-title">${item.title}</div>
+        <div class="item-hint">${isOpen ? 'clique pra recolher' : 'clique pra ver tema, ideias e referências'}</div>
+      </div>
+      <div class="status ${statusClass}">${statusText}</div>
+    </div>
+    <div class="detail ${isOpen?'open':''}" data-role="detail">
+      <div class="detail-inner">
+        <div class="field-label">Tema</div>
+        <div class="field-text">${item.tema}</div>
+        <div class="field-label">Ideias de copy</div>
+        <div class="field-text">${item.ideias.map(i=>'• '+i).join('\\n')}</div>
+        ${linksHtml(item.referencias, 'Referências')}
+        ${linksHtml(item.base, 'Conteúdo base')}
+        <div class="controls" data-role="controls"></div>
+        <div class="player" data-role="player" style="display:none"></div>
+      </div>
+    </div>
+  `;
+
+  el.querySelector('[data-action=toggle]').onclick = ()=>{
+    openDetail[item.id] = !openDetail[item.id];
+    render();
+  };
+
+  if(isOpen){
+    const controls = el.querySelector('[data-role=controls]');
+    const player = el.querySelector('[data-role=player]');
+
+    if(s.status === 'done'){
+      controls.style.display='none';
+      player.style.display='flex';
+      player.innerHTML = `<audio controls src="${s.url}"></audio>
+        <button class="redo" data-action="redo">regravar</button>`;
+      player.querySelector('[data-action=redo]').onclick = (e)=>{ e.stopPropagation(); resetItem(item.id); };
+    } else {
+      const recBtn = document.createElement('button');
+      recBtn.className = 'btn-rec';
+      recBtn.innerHTML = '<span class="dot"></span> Gravar';
+      recBtn.onclick = (e)=>{ e.stopPropagation(); toggleRecord(item.id); };
+
+      const fileBtn = document.createElement('button');
+      fileBtn.textContent = 'Enviar arquivo';
+      const fileInput = document.createElement('input');
+      fileInput.type='file'; fileInput.accept='audio/*'; fileInput.style.display='none';
+      fileInput.onchange = (e)=>{
+        const f = e.target.files[0];
+        if(f){ finishItem(item.id, URL.createObjectURL(f)); }
+      };
+      fileBtn.onclick = (e)=>{ e.stopPropagation(); fileInput.click(); };
+
+      controls.appendChild(recBtn);
+      controls.appendChild(fileBtn);
+      controls.appendChild(fileInput);
+
+      if(s.status==='recording'){
+        const timer = document.createElement('span');
+        timer.className='timer'; timer.textContent='0:00'; timer.id='timer-'+item.id;
+        controls.appendChild(timer);
+        recBtn.classList.add('active');
+        recBtn.innerHTML = '<span class="dot pulse" style="background:var(--navy)"></span> Parar';
+      }
+    }
+  }
+  return el;
+}
+
+async function toggleRecord(id){
+  const s = state[id] || {status:'pending'};
+  if(s.status === 'recording'){
+    if(currentRecorder && currentRecorder.state !== 'inactive') currentRecorder.stop();
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = [];
+    const rec = new MediaRecorder(stream);
+    currentRecorder = rec;
+    let seconds = 0;
+    state[id] = {status:'recording'};
+    render();
+    timerInt = setInterval(()=>{
+      seconds++;
+      const t = document.getElementById('timer-'+id);
+      if(t) t.textContent = Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    },1000);
+    rec.ondataavailable = e=>chunks.push(e.data);
+    rec.onstop = ()=>{
+      clearInterval(timerInt);
+      stream.getTracks().forEach(tr=>tr.stop());
+      const blob = new Blob(chunks, {type:'audio/webm'});
+      finishItem(id, URL.createObjectURL(blob));
+    };
+    rec.start();
+  }catch(err){
+    alert('Não foi possível acessar o microfone aqui no preview. Use "Enviar arquivo" pra testar com um áudio já gravado.');
+    state[id] = {status:'pending'};
+    render();
+  }
+}
+
+function finishItem(id, url){
+  state[id] = {status:'done', url};
+  render();
+}
+
+function resetItem(id){
+  state[id] = {status:'pending'};
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
